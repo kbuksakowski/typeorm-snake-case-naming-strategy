@@ -24,6 +24,6 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm install --no-save typeorm@${{ matrix.typeorm }}
-      - run: npm ls typeorm
+      - run: echo "typeorm $(jq -r .version node_modules/typeorm/package.json)"
       - run: npm test
       - run: npm run build
