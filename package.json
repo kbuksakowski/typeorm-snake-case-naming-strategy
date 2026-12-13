@@ -1,0 +1,44 @@
+{
+  "name": "typeorm-snake-case-naming-strategy",
+  "version": "1.0.0",
+  "description": "snake_case naming strategy for TypeORM 0.3 and 1.x. Same names as typeorm-naming-strategies 4.1.0.",
+  "keywords": [
+    "typeorm",
+    "naming-strategy",
+    "snake-case",
+    "snake_case",
+    "SnakeNamingStrategy",
+    "typeorm-naming-strategies",
+    "typeorm-1"
+  ],
+  "license": "MIT",
+  "author": "Kamil Buksakowski <oss@kamilbuksakowski.dev>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kbuksakowski/typeorm-snake-case-naming-strategy.git"
+  },
+  "homepage": "https://github.com/kbuksakowski/typeorm-snake-case-naming-strategy#readme",
+  "bugs": "https://github.com/kbuksakowski/typeorm-snake-case-naming-strategy/issues",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "typeorm": "^0.3.0 || ^1.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "test": "rm -rf build-test && tsc -p tsconfig.test.json && node --test 'build-test/test/*.test.js'",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "reflect-metadata": "^0.2.2",
+    "sql.js": "^1.17.0",
+    "typeorm": "^1.1.4",
+    "typeorm-naming-strategies": "4.1.0",
+    "typescript": "^5.9.3"
+  }
+}

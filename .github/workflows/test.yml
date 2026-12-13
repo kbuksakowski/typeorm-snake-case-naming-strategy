@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+        typeorm: ["0.3", "1"]
+    name: node ${{ matrix.node }}, typeorm ${{ matrix.typeorm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm install --no-save typeorm@${{ matrix.typeorm }}
+      - run: npm ls typeorm
+      - run: npm test
+      - run: npm run build

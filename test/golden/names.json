@@ -1,0 +1,322 @@
+{
+  "metadata": {
+    "category_node": {
+      "columns": [
+        "category_name",
+        "id",
+        "parent_node_id"
+      ],
+      "joinColumns": [
+        "parent_node_id"
+      ],
+      "foreignKeys": [
+        "FK_b96e726f45629215d4395e696b5"
+      ],
+      "indices": [],
+      "uniques": []
+    },
+    "category_node_closure": {
+      "columns": [
+        "id_ancestor",
+        "id_descendant"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [
+        "FK_a6645e8ad10e044f31d498bed1f",
+        "FK_c7078166dd386aeb7823f86b77e"
+      ],
+      "indices": [
+        "IDX_a6645e8ad10e044f31d498bed1",
+        "IDX_c7078166dd386aeb7823f86b77"
+      ],
+      "uniques": []
+    },
+    "content": {
+      "columns": [
+        "duration_seconds",
+        "head_line",
+        "id",
+        "kindOfContent"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [],
+      "indices": [
+        "IDX_65372f7c0e7993fec92607892b"
+      ],
+      "uniques": []
+    },
+    "order_line": {
+      "columns": [
+        "line_no",
+        "order_number",
+        "quantity_ordered"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [],
+      "indices": [],
+      "uniques": []
+    },
+    "posts": {
+      "columns": [
+        "author_user_id",
+        "editor_email_address",
+        "id",
+        "reviewer",
+        "title_text"
+      ],
+      "joinColumns": [
+        "author_user_id",
+        "editor_email_address",
+        "postRef",
+        "reviewer"
+      ],
+      "foreignKeys": [
+        "FK_019f34b0de4f4b9d5d91a6eaada",
+        "FK_03c3053edbb104da9700f888244",
+        "FK_4dd10e577978ddef3ba582f68ad"
+      ],
+      "indices": [],
+      "uniques": []
+    },
+    "posts_tags_tag": {
+      "columns": [
+        "postRef",
+        "tagRef"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [
+        "FK_80f481c70912ba427ffb24d8de2",
+        "FK_93bf16bd2f74a0513da577d4208"
+      ],
+      "indices": [
+        "IDX_80f481c70912ba427ffb24d8de",
+        "IDX_93bf16bd2f74a0513da577d420"
+      ],
+      "uniques": []
+    },
+    "s3_bucket": {
+      "columns": [
+        "id",
+        "region2_code"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [],
+      "indices": [],
+      "uniques": []
+    },
+    "shipment": {
+      "columns": [
+        "id",
+        "label3_bucket_id",
+        "order_line_line_no",
+        "order_line_order_number"
+      ],
+      "joinColumns": [
+        "label3_bucket_id",
+        "order_line_line_no",
+        "order_line_order_number",
+        "shipment_id"
+      ],
+      "foreignKeys": [
+        "FK_a5f93a89b6c54440f51d5402e32",
+        "FK_da84cd236bf59ced45b4ab4aff1"
+      ],
+      "indices": [],
+      "uniques": []
+    },
+    "shipment_extra_lines_order_line": {
+      "columns": [
+        "order_line_line_no",
+        "order_line_order_number",
+        "shipment_id"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [
+        "FK_2f578ebf99c10e3c12e85802a67",
+        "FK_b362950244b28cd6cca4cb011c2"
+      ],
+      "indices": [
+        "IDX_2f578ebf99c10e3c12e85802a6",
+        "IDX_b362950244b28cd6cca4cb011c"
+      ],
+      "uniques": []
+    },
+    "tag": {
+      "columns": [
+        "display_name",
+        "id"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [],
+      "indices": [],
+      "uniques": []
+    },
+    "user_account": {
+      "columns": [
+        "LegacyLastName",
+        "created_at",
+        "email_address",
+        "first_name",
+        "geo_point_latitude",
+        "geo_point_longitude",
+        "home_address_geo_point_latitude",
+        "home_address_geo_point_longitude",
+        "home_address_street_line1",
+        "home_address_zip",
+        "is_https_enabled",
+        "o_auth2_token",
+        "profile_id",
+        "street_line1",
+        "user_id",
+        "work_geo_point_latitude",
+        "work_geo_point_longitude",
+        "work_street_line1",
+        "work_zip",
+        "zip"
+      ],
+      "joinColumns": [
+        "profile_id",
+        "user_account_user_id",
+        "user_account_user_id_1"
+      ],
+      "foreignKeys": [
+        "FK_9b95c118e196f2b10ce08cf859a"
+      ],
+      "indices": [
+        "IDX_e26ea5996ca4379322890f77b2"
+      ],
+      "uniques": [
+        "REL_9b95c118e196f2b10ce08cf859",
+        "UQ_e26ea5996ca4379322890f77b24"
+      ]
+    },
+    "user_account_favourite_tags_tag": {
+      "columns": [
+        "tag_id",
+        "user_account_user_id"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [
+        "FK_643ea20f247515b5a8e6996f1fb",
+        "FK_65a5ed75453c98596c35ee7600c"
+      ],
+      "indices": [
+        "IDX_643ea20f247515b5a8e6996f1f",
+        "IDX_65a5ed75453c98596c35ee7600"
+      ],
+      "uniques": []
+    },
+    "user_friend": {
+      "columns": [
+        "user_account_user_id_1",
+        "user_account_user_id_2"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [
+        "FK_354f4c60eeb2784bd51005ef276",
+        "FK_a22fd9ef2dfac1d171beb254796"
+      ],
+      "indices": [
+        "IDX_354f4c60eeb2784bd51005ef27",
+        "IDX_a22fd9ef2dfac1d171beb25479"
+      ],
+      "uniques": []
+    },
+    "user_profile": {
+      "columns": [
+        "bio_text",
+        "id"
+      ],
+      "joinColumns": [],
+      "foreignKeys": [],
+      "indices": [],
+      "uniques": []
+    }
+  },
+  "database": {
+    "category_node": [
+      "category_name",
+      "id",
+      "parent_node_id"
+    ],
+    "category_node_closure": [
+      "id_ancestor",
+      "id_descendant"
+    ],
+    "content": [
+      "duration_seconds",
+      "head_line",
+      "id",
+      "kindOfContent"
+    ],
+    "order_line": [
+      "line_no",
+      "order_number",
+      "quantity_ordered"
+    ],
+    "posts": [
+      "author_user_id",
+      "editor_email_address",
+      "id",
+      "reviewer",
+      "title_text"
+    ],
+    "posts_tags_tag": [
+      "postRef",
+      "tagRef"
+    ],
+    "s3_bucket": [
+      "id",
+      "region2_code"
+    ],
+    "shipment": [
+      "id",
+      "label3_bucket_id",
+      "order_line_line_no",
+      "order_line_order_number"
+    ],
+    "shipment_extra_lines_order_line": [
+      "order_line_line_no",
+      "order_line_order_number",
+      "shipment_id"
+    ],
+    "tag": [
+      "display_name",
+      "id"
+    ],
+    "user_account": [
+      "LegacyLastName",
+      "created_at",
+      "email_address",
+      "first_name",
+      "geo_point_latitude",
+      "geo_point_longitude",
+      "home_address_geo_point_latitude",
+      "home_address_geo_point_longitude",
+      "home_address_street_line1",
+      "home_address_zip",
+      "is_https_enabled",
+      "o_auth2_token",
+      "profile_id",
+      "street_line1",
+      "user_id",
+      "work_geo_point_latitude",
+      "work_geo_point_longitude",
+      "work_street_line1",
+      "work_zip",
+      "zip"
+    ],
+    "user_account_favourite_tags_tag": [
+      "tag_id",
+      "user_account_user_id"
+    ],
+    "user_friend": [
+      "user_account_user_id_1",
+      "user_account_user_id_2"
+    ],
+    "user_profile": [
+      "bio_text",
+      "id"
+    ]
+  }
+}
